@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace Test.LeetCode
@@ -8,18 +9,18 @@ namespace Test.LeetCode
     {
         public int[] LeetCode_66_PlusOne(int[] nums)
         {
-            for ( int i = nums.Length - 1 ; i >=0; i--)
+            for (int i = nums.Length - 1; i >= 0; i--)
             {
-                if (nums[i] == 9) nums[i] = 0; 
+                if (nums[i] == 9) nums[i] = 0;
                 else
                 {
                     nums[i]++;
-                    return nums; 
+                    return nums;
                 }
             }
             int[] res = new int[nums.Length + 1];
             res[0] = 1;
-            return res; 
+            return res;
         }
         public int MySqrt(int x)
         {
@@ -38,28 +39,51 @@ namespace Test.LeetCode
             //}
             //return 0;
             //O(log(n))
-            int r = x, l = 0 ;
-            int ans = -1; 
+            int r = x, l = 0;
+            int ans = -1;
             while (l <= r)
             {
                 long m = (l + r) / 2;
-                long n = m * m; 
+                long n = m * m;
                 if (n > x)
                 {
-                    r = (int)m - 1; 
+                    r = (int)m - 1;
                 }
-                else if ( n < x)
+                else if (n < x)
                 {
                     ans = (int)m;
                     l = (int)m + 1;
-                 }
+                }
                 else
                 {
                     ans = (int)m;
-                    return ans; 
+                    return ans;
                 }
-            }            
-            return ans; 
+            }
+            return ans;
+        }
+        public bool IsPerfectSquare(int x)
+        {
+            long r = x, l = 0;
+            while (l <= r)
+            {
+                long m = (l + r) / 2;
+                int n = (int)m * (int)m;
+                if (n == x)
+                {
+                    return true;
+                }
+                else if (n > x)
+                {
+                    r = (int)m - 1;
+                }
+                else
+                {
+                    l = (int)m + 1;
+                }
+
+            }
+            return false;
         }
     }
 }
