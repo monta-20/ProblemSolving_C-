@@ -21,5 +21,45 @@ namespace Test.LeetCode
             res[0] = 1;
             return res; 
         }
+        public int MySqrt(int x)
+        {
+            //O(sqrt(n))
+            //for (int i = 0; i <= x; i++)
+            //{
+            //    int n = i * i; 
+            //    if ( n > x )
+            //    {
+            //        return i -1; 
+            //    }
+            //    else if( n == x)
+            //    {
+            //        return i; 
+            //    }
+            //}
+            //return 0;
+            //O(log(n))
+            int r = x, l = 0 ;
+            int ans = -1; 
+            while (l <= r)
+            {
+                long m = (l + r) / 2;
+                long n = m * m; 
+                if (n > x)
+                {
+                    r = (int)m - 1; 
+                }
+                else if ( n < x)
+                {
+                    ans = (int)m;
+                    l = (int)m + 1;
+                 }
+                else
+                {
+                    ans = (int)m;
+                    return ans; 
+                }
+            }            
+            return ans; 
+        }
     }
 }
