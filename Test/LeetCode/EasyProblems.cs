@@ -85,5 +85,28 @@ namespace Test.LeetCode
             }
             return false;
         }
+
+        public string ToHex(int num)
+        {
+            return num.ToString("X").ToLower(); 
+            //if (num == 0) return "0";
+            //uint uNum = (uint)num; 
+            //string res = ""; 
+            //while (uNum > 0 )
+            //{
+            //    uint r = uNum % 16; 
+            //    if(r < 10)
+            //    {
+            //        res += r.ToString(); 
+            //    }
+            //    else
+            //    {
+            //        char c = (char)(r + 55);
+            //        res += c; 
+            //    }
+            //    num /= 16; 
+            //}
+            //return new string(res.Reverse().ToArray()); 
+        }
     }
 }
